@@ -37,6 +37,13 @@ export const SINGLES: Single[] = [
     url: "https://soundcloud.com/makinavaja909/cuaderno-de-campo",
     moment: "https://bakaluti.com/#fm=niebla&t=1795556405",
   },
+  {
+    title: "Máquina de estados",
+    style: "motor",
+    bpm: 124,
+    url: "https://soundcloud.com/makinavaja909/maquina-de-estados",
+    moment: "https://bakaluti.com/#fm=fm&t=1796090405",
+  },
 ];
 
 /** SoundCloud's embeddable player for a single, in the house colour. */
