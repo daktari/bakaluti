@@ -57,9 +57,38 @@ const CUAD_PIANO =
   "7 ~ ~ 9 ~ <12 11> ~ ~ ~ <9 7> ~ ~ 4? ~ ~ ~ | synth piano | scale lidia | delay 0.45 | reverb 0.4 | size 0.6 | pan -0.25 | gain 0.56 | every 8 rev -- cuatro notas que recuerdan";
 const CUAD_SUB = "0 _ _ ~ ~ ~ <-3 2> _ | synth sub | scale lidia | slow 2 | duck 0.3 | gain 0.5 -- bajo redondo";
 const CUAD_ANSWER = "~ ~ ~ ~ ~ ~ ~ ~ ~ ~ <14 16> ~ ~ ~ | synth piano | scale lidia | delay 0.55 | reverb 0.5 | size 0.7 | pan 0.35 | gain 0.38 -- la respuesta, cada catorce";
+// "Máquina de estados" — the fourth single. Braindance on the MOTOR dial at
+// 124: no four-to-the-floor, every lane a different length (8, 7, 9, 11, 13
+// and 16 steps), so the whole thing is a state machine that never returns
+// to the same state twice in a listening. 808 retuned, dorian chords for
+// the warmth, a sixteen-step sequence that plays itself backwards every
+// fourth time, rim and snare in seven that flip every third, hats in nine
+// that flip every fourth.
+const MAQ_KICK = "bd ~ ~ bd ~ ~ <bd ~> [~ bd] | kit 808 | pitch -2 | drive 0.2 | sub 0.3 | gain 0.9 -- bombo que cambia de estado";
+const MAQ_RIM = "~ ~ rm ~ ~ sn ~ | kit 808 | pitch 3 | drive 0.25 | reverb 0.2 | size 0.4 | pan -0.2 | gain 0.5 | every 3 rev -- rim y caja en siete";
+const MAQ_HATS = "hh hh? ~ hh [hh hh] ~ hh ~ hh? | kit 808 | hpf 500 | cut 0.05 | pan 0.3 | gain 0.3 | every 4 rev -- hats en nueve";
+const MAQ_TOMS = "mt ~ ~ ht ~ ~ ~ lt? ~ cb ~ | kit 808 | pitch -4 | drive 0.3 | delay 0.25 | pan -0.4 | gain 0.45 -- toms y cencerro en once";
+const MAQ_BASS = "0 ~ 0 _ ~ 0 ~ <3 5> ~ ~ 0 _ -2 ~ ~ ~ | synth bass | scale dorica | duck 0.35 | gain 0.75 -- bajo que cuenta hasta dieciséis";
+const MAQ_SEQ =
+  "7 _ 14 ~ 10 _ 7 ~ <12 9> ~ 14 _ 10 ~ 7^ _ | synth acid | scale dorica | cutoff 600 | res 0.6 | env 0.6 | decay 0.25 | delay 0.3 | duck 0.3 | gain 0.55 | every 4 rev -- la secuencia que se invierte";
+const MAQ_PAD_A = "<0 3 -1 2> ~ ~ ~ ~ ~ ~ ~ | synth pad | scale dorica | slow 2 | lpf 900 | reverb 0.45 | size 0.7 | duck 0.3 | gain 0.55 -- acorde: la raíz";
+const MAQ_PAD_B = "<2 5 1 4> ~ ~ ~ ~ ~ ~ ~ | synth pad | scale dorica | slow 2 | lpf 1200 | reverb 0.45 | size 0.7 | pan 0.25 | duck 0.3 | gain 0.45 -- acorde: la tercera";
+const MAQ_BELL = "~ ~ ~ ~ ~ 9 ~ ~ ~ ~ ~ <11 12> ~ | synth piano | scale dorica | delay 0.5 | reverb 0.4 | size 0.6 | pan 0.4 | gain 0.45 | every 5 rev -- la campanita en trece";
+
 
 export const ANCHORS: Track[] = [
   // ---------------------------------------------------------------- MOTOR
+  anchor(
+    "motor",
+    "Máquina de estados",
+    124,
+    [MAQ_KICK, MAQ_RIM, MAQ_HATS, MAQ_TOMS, MAQ_BASS, MAQ_SEQ, MAQ_PAD_A, MAQ_PAD_B, MAQ_BELL].join("\n"),
+    [
+      [MAQ_BASS, MAQ_SEQ, MAQ_PAD_A, MAQ_PAD_B].join("\n"),
+      [MAQ_KICK, MAQ_HATS, MAQ_BASS, MAQ_SEQ, MAQ_PAD_A, MAQ_PAD_B].join("\n"),
+      [MAQ_KICK, MAQ_RIM, MAQ_HATS, MAQ_TOMS, MAQ_BASS, MAQ_SEQ, MAQ_PAD_A, MAQ_PAD_B].join("\n"),
+    ]
+  ),
   anchor(
     "motor",
     "Batiscafo",
